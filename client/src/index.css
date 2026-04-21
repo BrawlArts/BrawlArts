@@ -1,0 +1,333 @@
+/* ============================================
+   LIE ARTIST — Doodle Design System
+   Hand-drawn, sketchy, cute aesthetic
+   ============================================ */
+
+/* === CSS Reset === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* === Design Tokens === */
+:root {
+  /* Paper & Ink */
+  --bg-paper: #f5f1e6;
+  --bg-paper-dark: #e8e2d0;
+  --bg-paper-light: #faf8f0;
+  --ink-black: #2d2d2d;
+  --ink-gray: #7a7a7a;
+  --ink-light: #b0b0b0;
+
+  /* Pastel Palette */
+  --pastel-pink: #ffb3ba;
+  --pastel-blue: #bae1ff;
+  --pastel-green: #baffc9;
+  --pastel-yellow: #ffffba;
+  --pastel-purple: #e8baff;
+  --pastel-orange: #ffcba4;
+  --pastel-coral: #ff9a9e;
+  --pastel-mint: #a8edea;
+
+  /* Semantic */
+  --danger-red: #ff6b6b;
+  --success-green: #51cf66;
+  --warning-yellow: #ffd93d;
+  --liar-red: #ff4757;
+  --artist-blue: #70a1ff;
+
+  /* Doodle Border Radii */
+  --doodle-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --doodle-radius-alt: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --doodle-radius-soft: 30px 4px 20px 4px / 4px 20px 4px 30px;
+  --doodle-radius-pill: 200px 60px 200px 60px / 60px 200px 60px 200px;
+
+  /* Typography */
+  --font-hand: 'Patrick Hand', cursive;
+  --font-script: 'Caveat', cursive;
+
+  /* Shadows */
+  --shadow-doodle: 3px 3px 0px rgba(45, 45, 45, 0.15);
+  --shadow-doodle-hover: 4px 4px 0px rgba(45, 45, 45, 0.2);
+  --shadow-doodle-active: 1px 1px 0px rgba(45, 45, 45, 0.1);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+}
+
+/* === Global Styles === */
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-hand);
+  background-color: var(--bg-paper);
+  color: var(--ink-black);
+  font-size: 18px;
+  line-height: 1.5;
+  /* Subtle paper texture */
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(200, 190, 170, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(200, 190, 170, 0.1) 0%, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(200, 190, 170, 0.08) 28px,
+      rgba(200, 190, 170, 0.08) 29px
+    );
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Doodle Box === */
+.doodle-box {
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius);
+  box-shadow: var(--shadow-doodle);
+  background: var(--bg-paper-light);
+  padding: var(--space-lg);
+  position: relative;
+}
+
+.doodle-box-alt {
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius-alt);
+  box-shadow: var(--shadow-doodle);
+  background: var(--bg-paper-light);
+  padding: var(--space-lg);
+}
+
+/* === Doodle Button === */
+.doodle-btn {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  padding: 12px 28px;
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius-pill);
+  background: var(--pastel-yellow);
+  color: var(--ink-black);
+  cursor: pointer;
+  box-shadow: var(--shadow-doodle);
+  transition: all 0.15s ease;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  letter-spacing: 0.5px;
+}
+
+.doodle-btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: var(--shadow-doodle-hover);
+}
+
+.doodle-btn:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow: var(--shadow-doodle-active);
+}
+
+.doodle-btn.primary {
+  background: var(--pastel-green);
+  font-size: 1.25rem;
+  padding: 14px 36px;
+}
+
+.doodle-btn.danger {
+  background: var(--pastel-pink);
+}
+
+.doodle-btn.small {
+  font-size: 0.95rem;
+  padding: 8px 18px;
+}
+
+.doodle-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* === Doodle Input === */
+.doodle-input {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  padding: 12px 20px;
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius-pill);
+  background: var(--bg-paper-light);
+  color: var(--ink-black);
+  outline: none;
+  box-shadow: var(--shadow-doodle);
+  width: 100%;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.doodle-input:focus {
+  border-color: var(--pastel-blue);
+  box-shadow: 0 0 0 3px rgba(186, 225, 255, 0.5), var(--shadow-doodle);
+}
+
+.doodle-input::placeholder {
+  color: var(--ink-light);
+}
+
+/* === Animations === */
+
+/* Wiggle — subtle continuous sway */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-0.8deg); }
+  25% { transform: rotate(0.4deg); }
+  50% { transform: rotate(0.8deg); }
+  75% { transform: rotate(-0.4deg); }
+}
+
+.wiggle {
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+/* Float — gentle up/down bob */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Pop In — bouncy entrance */
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.1); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pop-in {
+  animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Slide Up */
+@keyframes slideUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+/* Shake — for timer warning */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-3px); }
+  30%, 70% { transform: translateX(3px); }
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: var(--shadow-doodle); }
+  50% { box-shadow: 0 0 20px rgba(255, 183, 77, 0.4), var(--shadow-doodle); }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Fade in stagger helper */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Confetti burst */
+@keyframes confettiFall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* === Utility Classes === */
+.text-center { text-align: center; }
+.text-script { font-family: var(--font-script); }
+.text-lg { font-size: 1.4rem; }
+.text-xl { font-size: 1.8rem; }
+.text-2xl { font-size: 2.4rem; }
+.text-3xl { font-size: 3.2rem; }
+.text-muted { color: var(--ink-gray); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Scrollbar styling === */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-paper-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-light);
+  border-radius: 10px;
+}
+
+/* === Mobile Responsive === */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+  
+  .doodle-box {
+    padding: var(--space-md);
+  }
+  
+  .doodle-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+  
+  .doodle-btn.primary {
+    font-size: 1.1rem;
+    padding: 12px 28px;
+  }
+}

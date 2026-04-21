@@ -1,0 +1,62 @@
+/* === Timer === */
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.timer-circle {
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+
+.timer-circle svg {
+  width: 70px;
+  height: 70px;
+  transform: rotate(-90deg);
+}
+
+.timer-circle .timer-bg {
+  fill: none;
+  stroke: var(--bg-paper-dark);
+  stroke-width: 5;
+}
+
+.timer-circle .timer-progress {
+  fill: none;
+  stroke: var(--pastel-green);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+.timer-circle .timer-progress.warning {
+  stroke: var(--warning-yellow);
+}
+
+.timer-circle .timer-progress.danger {
+  stroke: var(--danger-red);
+}
+
+.timer-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ink-black);
+}
+
+.timer-number.danger {
+  color: var(--danger-red);
+  animation: shake 0.5s ease-in-out infinite;
+}
+
+.timer-label {
+  font-size: 0.8rem;
+  color: var(--ink-gray);
+}

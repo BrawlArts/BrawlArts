@@ -1,0 +1,162 @@
+/* === Lobby Styles === */
+.lobby-container {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.lobby-title {
+  font-family: var(--font-script);
+  font-size: 3.5rem;
+  text-align: center;
+  line-height: 1.1;
+  animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.lobby-title .emoji {
+  display: inline-block;
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+.lobby-subtitle {
+  font-size: 1.1rem;
+  color: var(--ink-gray);
+  text-align: center;
+  margin-top: -8px;
+}
+
+/* Join/Create Section */
+.lobby-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.lobby-name-input {
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.lobby-buttons {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lobby-join-section {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  width: 100%;
+}
+
+.lobby-join-section .room-input {
+  text-align: center;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  font-weight: bold;
+  max-width: 160px;
+}
+
+.lobby-join-section .doodle-btn {
+  white-space: nowrap;
+}
+
+.lobby-or-divider {
+  text-align: center;
+  color: var(--ink-gray);
+  font-size: 1.1rem;
+  position: relative;
+  padding: 0 16px;
+}
+
+.lobby-or-divider::before,
+.lobby-or-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 35%;
+  height: 2px;
+  background: var(--ink-light);
+}
+
+.lobby-or-divider::before { left: 0; }
+.lobby-or-divider::after { right: 0; }
+
+/* Player List */
+.lobby-player-list {
+  width: 100%;
+}
+
+.lobby-player-list h3 {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+  text-align: center;
+}
+
+.player-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.player-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 2px solid var(--ink-black);
+  border-radius: var(--doodle-radius-pill);
+  background: var(--bg-paper-light);
+  font-size: 1rem;
+  animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.player-chip .avatar {
+  font-size: 1.3rem;
+}
+
+.player-chip.is-host {
+  background: var(--pastel-yellow);
+}
+
+.player-chip.is-you {
+  border-color: var(--pastel-blue);
+  border-width: 3px;
+}
+
+/* Waiting section */
+.lobby-waiting {
+  text-align: center;
+  color: var(--ink-gray);
+  font-size: 1rem;
+}
+
+.lobby-waiting .dots {
+  display: inline-block;
+  animation: wiggle 1.5s ease-in-out infinite;
+}
+
+.lobby-min-players {
+  font-size: 0.85rem;
+  color: var(--ink-gray);
+  text-align: center;
+}
+
+.lobby-error {
+  color: var(--danger-red);
+  text-align: center;
+  font-size: 1rem;
+  padding: 8px;
+  border: 2px dashed var(--danger-red);
+  border-radius: var(--doodle-radius-soft);
+  background: rgba(255, 107, 107, 0.1);
+}

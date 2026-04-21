@@ -1,0 +1,106 @@
+/* === Role Reveal === */
+.role-reveal-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  perspective: 800px;
+}
+
+.role-card {
+  width: 320px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  border: 4px solid var(--ink-black);
+  border-radius: var(--doodle-radius);
+  box-shadow: 5px 5px 0px rgba(45, 45, 45, 0.2);
+  text-align: center;
+  animation: cardFlipIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  transform-origin: center;
+}
+
+@keyframes cardFlipIn {
+  0% {
+    transform: rotateY(90deg) scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    transform: rotateY(-10deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.role-card.artist {
+  background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-mint));
+}
+
+.role-card.liar {
+  background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-coral));
+  animation: cardFlipIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
+             pulseGlow 2s ease-in-out infinite 0.8s;
+}
+
+.role-emoji {
+  font-size: 4rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+.role-title {
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.role-word {
+  font-size: 1.8rem;
+  font-weight: bold;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px dashed var(--ink-black);
+  border-radius: var(--doodle-radius-soft);
+}
+
+.role-hint {
+  font-size: 1.1rem;
+  color: var(--ink-gray);
+  font-style: italic;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: var(--doodle-radius-soft);
+  border: 2px dotted var(--ink-gray);
+}
+
+.role-round-info {
+  font-size: 1rem;
+  color: var(--ink-gray);
+}
+
+.role-countdown {
+  font-size: 1.2rem;
+  color: var(--ink-gray);
+}
+
+.role-countdown .countdown-num {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--ink-black);
+}
+
+.role-warning {
+  font-size: 0.95rem;
+  color: var(--danger-red);
+  font-weight: bold;
+  padding: 4px 12px;
+  background: rgba(255, 107, 107, 0.15);
+  border-radius: var(--doodle-radius-soft);
+}

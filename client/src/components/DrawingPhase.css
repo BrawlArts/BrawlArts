@@ -1,0 +1,189 @@
+/* === Drawing Phase === */
+.drawing-phase {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.drawing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.drawing-word-display {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  font-weight: 700;
+  padding: 6px 20px;
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius-soft);
+  background: var(--pastel-yellow);
+  box-shadow: var(--shadow-doodle);
+  text-align: center;
+}
+
+.drawing-word-display.liar {
+  background: var(--pastel-pink);
+  font-size: 1.2rem;
+}
+
+.drawing-progress {
+  font-size: 0.9rem;
+  color: var(--ink-gray);
+  text-align: center;
+}
+
+.drawing-body {
+  display: flex;
+  gap: var(--space-lg);
+  width: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Color Palette */
+.color-palette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius-alt);
+  background: var(--bg-paper-light);
+  box-shadow: var(--shadow-doodle);
+}
+
+.color-palette h4 {
+  font-family: var(--font-script);
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.color-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--ink-black);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+
+.color-swatch.active {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px var(--pastel-yellow), 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.palette-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--space-sm);
+}
+
+.tool-btn {
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border: 2px solid var(--ink-black);
+  border-radius: var(--doodle-radius-soft);
+  background: var(--bg-paper-light);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-btn:hover {
+  background: var(--pastel-blue);
+}
+
+.tool-btn:active {
+  transform: scale(0.95);
+}
+
+/* Canvas Area */
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  max-width: 500px;
+}
+
+/* Submitted overlay */
+.drawing-submitted-overlay {
+  text-align: center;
+  padding: var(--space-lg);
+  animation: popIn 0.4s ease forwards;
+}
+
+.drawing-submitted-overlay .check-mark {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+/* Brush size */
+.brush-size-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.brush-size-control input[type="range"] {
+  width: 80px;
+  accent-color: var(--ink-black);
+}
+
+.brush-preview {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brush-dot {
+  border-radius: 50%;
+  background: var(--ink-black);
+}
+
+@media (max-width: 640px) {
+  .drawing-body {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .color-palette {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  
+  .color-swatches {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  .palette-tools {
+    flex-direction: row;
+    margin-top: 0;
+    margin-left: var(--space-sm);
+  }
+}
