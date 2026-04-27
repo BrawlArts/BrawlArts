@@ -11,7 +11,7 @@ const Canvas = forwardRef(function Canvas({ color, brushSize, disabled }, ref) {
   const CANVAS_H = 400;
 
   useImperativeHandle(ref, () => ({
-    toDataURL: () => canvasRef.current?.toDataURL('image/png'),
+    toDataURL: () => canvasRef.current?.toDataURL('image/jpeg', 0.5),
     clear: () => {
       const ctx = canvasRef.current?.getContext('2d');
       if (ctx) {

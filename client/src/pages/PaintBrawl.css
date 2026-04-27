@@ -1,0 +1,310 @@
+/* ============================================
+   PAINTBRAWL — Game Page Styles
+   ============================================ */
+
+/* === Page Layout === */
+.pb-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+}
+
+.pb-back-btn {
+  position: fixed !important;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  font-size: 0.9rem !important;
+  padding: 8px 16px !important;
+  background: var(--pastel-yellow) !important;
+}
+
+/* === Menu === */
+.pb-menu {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  padding: 36px 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.pb-menu-icon {
+  font-size: 3.5rem;
+  margin-bottom: 4px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.pb-title {
+  font-family: var(--font-script);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  margin: 0;
+}
+
+.pb-subtitle {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--ink-gray);
+  margin: 4px 0 0;
+  letter-spacing: 1px;
+}
+
+.pb-divider {
+  color: var(--ink-light);
+  margin: 16px 0;
+  letter-spacing: 6px;
+  opacity: 0.5;
+}
+
+/* === Form === */
+.pb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pb-create-btn {
+  width: 100%;
+}
+
+.pb-or {
+  color: var(--ink-light);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.pb-join-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pb-code-input {
+  flex: 1;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+.pb-join-btn {
+  white-space: nowrap;
+}
+
+.pb-error {
+  color: var(--danger-red);
+  font-size: 0.95rem;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+.pb-connecting {
+  color: var(--ink-light);
+  font-size: 0.9rem;
+  margin-top: 8px;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.pb-controls-hint {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--ink-light);
+  color: var(--ink-gray);
+  font-size: 0.9rem;
+}
+
+/* === Lobby === */
+.pb-lobby {
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  padding: 32px 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.pb-lobby-title {
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.pb-room-code-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--pastel-yellow);
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius-soft);
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: 20px;
+}
+
+.pb-room-code-box:hover {
+  transform: scale(1.05);
+  background: var(--pastel-orange);
+}
+
+.pb-room-label {
+  font-size: 0.75rem;
+  color: var(--ink-gray);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.pb-room-code {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 6px;
+  color: var(--ink-black);
+}
+
+.pb-copy-hint {
+  font-size: 0.7rem;
+  color: var(--ink-gray);
+}
+
+/* Players List */
+.pb-players-list {
+  margin-bottom: 20px;
+}
+
+.pb-players-list h3 {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--ink-gray);
+  margin-bottom: 10px;
+}
+
+.pb-players-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.pb-player-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 2px solid;
+  border-radius: var(--doodle-radius-pill);
+  background: var(--bg-paper-light);
+  font-size: 0.95rem;
+  animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.pb-player-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-black);
+}
+
+.pb-host-badge {
+  font-size: 0.8rem;
+}
+
+.pb-waiting {
+  color: var(--ink-light);
+  font-size: 1rem;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* === Game Screen === */
+.pb-game-screen {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: #f5f1e6;
+}
+
+.pb-canvas-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+/* === Game Over Overlay === */
+.pb-gameover-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.5s ease;
+}
+
+.pb-gameover-box {
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  padding: 32px 28px;
+  background: var(--bg-paper) !important;
+}
+
+.pb-gameover-title {
+  font-family: var(--font-script);
+  font-size: 2.4rem;
+  margin: 0 0 16px;
+}
+
+.pb-winner-blob {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid var(--ink-black);
+  margin: 0 auto 12px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.pb-winner-name {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.pb-winner-reason {
+  color: var(--ink-gray);
+  font-size: 1rem;
+  margin: 0 0 20px;
+}
+
+.pb-gameover-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .pb-menu, .pb-lobby {
+    padding: 24px 16px;
+  }
+
+  .pb-title {
+    font-size: 2.4rem;
+  }
+
+  .pb-room-code {
+    font-size: 1.6rem;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

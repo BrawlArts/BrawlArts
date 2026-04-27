@@ -1,0 +1,296 @@
+/* ============================================
+   BRAWLARTS DASHBOARD — Game Hub Styles
+   ============================================ */
+
+.dashboard-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Notebook lines background */
+.notebook-lines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(180, 170, 155, 0.12) 31px,
+      rgba(180, 170, 155, 0.12) 32px
+    );
+}
+
+/* Floating doodle decorations */
+.dash-deco {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+  animation: decoFloat 6s ease-in-out infinite;
+  filter: grayscale(0.3);
+}
+
+@keyframes decoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(5deg); }
+  66% { transform: translateY(6px) rotate(-3deg); }
+}
+
+/* Main Container */
+.dashboard-container {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  width: 100%;
+  padding: 40px 36px;
+  text-align: center;
+  background: var(--bg-paper-light);
+}
+
+/* Header */
+.dash-header {
+  margin-bottom: 32px;
+}
+
+.dash-title {
+  font-family: var(--font-script);
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.title-brawl {
+  color: var(--ink-black);
+}
+
+.title-arts {
+  color: var(--pastel-coral);
+  position: relative;
+}
+
+.title-arts::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--pastel-coral);
+  border-radius: 2px;
+  opacity: 0.4;
+}
+
+.title-emoji {
+  font-size: 2.8rem;
+  margin-left: 4px;
+  display: inline-block;
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+.dash-subtitle {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--ink-gray);
+  letter-spacing: 2px;
+  text-transform: lowercase;
+}
+
+.dash-divider {
+  margin-top: 12px;
+  color: var(--ink-light);
+  font-size: 1rem;
+  letter-spacing: 4px;
+  opacity: 0.5;
+}
+
+/* Game Cards Grid */
+.game-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+/* Individual Game Card */
+.game-card {
+  position: relative;
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius);
+  padding: 28px 20px 20px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: var(--shadow-doodle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  outline: none;
+}
+
+.game-card:hover {
+  transform: translateY(-6px) rotate(-1.5deg);
+  box-shadow: 6px 6px 0px rgba(45, 45, 45, 0.2);
+}
+
+.game-card:active {
+  transform: translateY(-2px) rotate(0deg) scale(0.97);
+  box-shadow: 2px 2px 0px rgba(45, 45, 45, 0.15);
+}
+
+.game-card:focus-visible {
+  outline: 3px dashed var(--pastel-blue);
+  outline-offset: 4px;
+}
+
+.inksus-card {
+  background: linear-gradient(135deg, #fff0f3 0%, #ffe8f0 50%, #ffd6e0 100%);
+}
+
+.paintbrawl-card {
+  background: linear-gradient(135deg, #efffef 0%, #dff7e0 50%, #c9f0cb 100%);
+}
+
+/* Card Icon */
+.card-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--ink-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-paper-light);
+  box-shadow: 2px 2px 0px rgba(45, 45, 45, 0.12);
+  margin-bottom: 4px;
+  transition: transform 0.3s ease;
+}
+
+.game-card:hover .card-icon-wrap {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.card-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+/* Card Text */
+.card-title {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  margin: 0;
+}
+
+.card-desc {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--ink-gray);
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.card-players {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  margin-bottom: 4px;
+}
+
+/* Card Buttons */
+.card-btn {
+  font-size: 1rem !important;
+  padding: 10px 22px !important;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.inksus-btn {
+  background: var(--pastel-pink) !important;
+}
+
+.paintbrawl-btn {
+  background: var(--pastel-green) !important;
+}
+
+/* Card corner doodles */
+.card-doodle {
+  position: absolute;
+  opacity: 0.2;
+  pointer-events: none;
+  font-size: 1.4rem;
+  transition: opacity 0.3s ease;
+}
+
+.game-card:hover .card-doodle {
+  opacity: 0.45;
+}
+
+.card-doodle-1 {
+  top: 8px;
+  right: 10px;
+  animation: decoFloat 4s ease-in-out infinite;
+}
+
+.card-doodle-2 {
+  bottom: 8px;
+  left: 10px;
+  animation: decoFloat 5s ease-in-out infinite reverse;
+}
+
+/* Footer */
+.dash-footer {
+  color: var(--ink-light);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+  .dashboard-container {
+    padding: 28px 18px;
+  }
+
+  .dash-title {
+    font-size: 2.8rem;
+  }
+
+  .title-emoji {
+    font-size: 2rem;
+  }
+
+  .game-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .game-card {
+    padding: 24px 16px 16px;
+  }
+
+  .card-icon-wrap {
+    width: 60px;
+    height: 60px;
+  }
+
+  .card-icon {
+    font-size: 1.8rem;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+  }
+}

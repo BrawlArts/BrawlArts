@@ -3,6 +3,7 @@ const http = require('http');
 const { Server } = require('socket.io');
 const cors = require('cors');
 const gm = require('./gameManager');
+const { setupPaintBrawl } = require('./paintbrawlServer');
 
 const app = express();
 app.use(cors());
@@ -18,8 +19,11 @@ const io = new Server(server, {
 
 // Health check
 app.get('/', (req, res) => {
-  res.json({ status: 'Lie Artist server running 🎨' });
+  res.json({ status: 'BrawlArts server running 🎨 — InkSus + PaintBrawl' });
 });
+
+// Setup PaintBrawl namespace
+setupPaintBrawl(io);
 
 // Active timers per room
 const roomTimers = new Map();

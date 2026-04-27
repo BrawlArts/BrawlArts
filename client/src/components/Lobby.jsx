@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import socket from '../socket';
 import './Lobby.css';
 
-function Lobby({ roomCode, player, players, isHost, onRoomCreated, onRoomJoined, onStartGame }) {
+function Lobby({ roomCode, players, isHost, myId, onCreateRoom, onJoinRoom, onStartGame }) {
   const [name, setName] = useState('');
   const [joinCode, setJoinCode] = useState('');
   const [error, setError] = useState('');
@@ -10,24 +9,23 @@ function Lobby({ roomCode, player, players, isHost, onRoomCreated, onRoomJoined,
 
   const inRoom = !!roomCode;
 
-  const handleCreateRoom = () => {
+  const handleCreateRoom = async () => {
     if (!name.trim()) {
       setError('Enter your name first! ✏️');
       return;
     }
     setLoading(true);
     setError('');
-    socket.emit('create-room', { playerName: name.trim() }, (res) => {
-      setLoading(false);
-      if (res.success) {
-        onRoomCreated(res);
-      } else {
-        setError(res.error || 'Failed to create room');
-      }
-    });
+    try {
+      const res = await onCreateRoom(name.trim());
+      if (res.error) setError(res.error);
+    } catch (e) {
+      setError('Failed to create room');
+    }
+    setLoading(false);
   };
 
-  const handleJoinRoom = () => {
+  const handleJoinRoom = async () => {
     if (!name.trim()) {
       setError('Enter your name first! ✏️');
       return;
@@ -38,34 +36,29 @@ function Lobby({ roomCode, player, players, isHost, onRoomCreated, onRoomJoined,
     }
     setLoading(true);
     setError('');
-    socket.emit('join-room', { roomCode: joinCode.trim(), playerName: name.trim() }, (res) => {
-      setLoading(false);
-      if (res.success) {
-        onRoomJoined(res);
-      } else {
-        setError(res.error || 'Failed to join room');
-      }
-    });
+    try {
+      const res = await onJoinRoom(joinCode.trim(), name.trim());
+      if (res.error) setError(res.error);
+    } catch (e) {
+      setError('Failed to join room');
+    }
+    setLoading(false);
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      if (joinCode.trim().length === 4) {
-        handleJoinRoom();
-      }
+    if (e.key === 'Enter' && joinCode.trim().length === 4) {
+      handleJoinRoom();
     }
   };
 
   return (
     <div className="lobby-container">
-      {/* Title */}
       <h1 className="lobby-title">
-        <span className="emoji">🎨</span> Lie Artist
+        <span className="emoji">🎨</span> SusInk
       </h1>
       <p className="lobby-subtitle">draw. deceive. detect the liar!</p>
 
       {!inRoom ? (
-        /* Pre-Room: Name + Create/Join */
         <div className="lobby-actions doodle-box">
           <input
             id="player-name-input"
@@ -117,7 +110,6 @@ function Lobby({ roomCode, player, players, isHost, onRoomCreated, onRoomJoined,
           {error && <div className="lobby-error">{error}</div>}
         </div>
       ) : (
-        /* In-Room: Player List + Start */
         <>
           <div className="lobby-player-list doodle-box">
             <h3>Players in Room</h3>
@@ -125,15 +117,42 @@ function Lobby({ roomCode, player, players, isHost, onRoomCreated, onRoomJoined,
               {players.map((p, i) => (
                 <div
                   key={p.id}
-                  className={`player-chip ${p.id === socket.id ? 'is-you' : ''} ${i === 0 ? 'is-host' : ''}`}
+                  className={`player-chip ${p.id === myId ? 'is-you' : ''} ${p.isHost ? 'is-host' : ''}`}
                   style={{ animationDelay: `${i * 0.1}s` }}
                 >
                   <span className="avatar">{p.avatar}</span>
                   <span>{p.name}</span>
-                  {i === 0 && <span>👑</span>}
-                  {p.id === socket.id && <span style={{ fontSize: '0.75rem', color: 'var(--ink-gray)' }}>(you)</span>}
+                  {p.isHost && <span>👑</span>}
+                  {p.id === myId && <span style={{ fontSize: '0.75rem', color: 'var(--ink-gray)' }}>(you)</span>}
                 </div>
               ))}
+            </div>
+            
+            <div className="room-share-section">
+              <div className="room-code-info">
+                <div className="room-code-text">
+                  <span className="room-code-label">Room Code:</span>
+                  <span className="room-code-value">{roomCode}</span>
+                </div>
+                <button 
+                  className="copy-code-btn"
+                  onClick={() => navigator.clipboard?.writeText(roomCode)}
+                  title="Copy room code"
+                >
+                  📋 Copy
+                </button>
+              </div>
+              <button 
+                className="invite-btn doodle-btn primary"
+                onClick={() => {
+                  const inviteLink = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
+                  navigator.clipboard?.writeText(inviteLink);
+                  alert('Invite link copied! Share it with friends to join directly.');
+                }}
+                title="Copy invite link"
+              >
+                📤 Copy Invite Link
+              </button>
             </div>
           </div>
 

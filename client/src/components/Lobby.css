@@ -160,3 +160,78 @@
   border-radius: var(--doodle-radius-soft);
   background: rgba(255, 107, 107, 0.1);
 }
+
+/* Room Share Section */
+.room-share-section {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 2px dashed var(--ink-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.room-code-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 12px 16px;
+  background: var(--bg-paper-light);
+  border: 2px solid var(--ink-black);
+  border-radius: var(--doodle-radius-soft);
+  width: 100%;
+  max-width: 320px;
+}
+
+.room-code-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.room-code-label {
+  color: var(--ink-gray);
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.room-code-value {
+  font-family: monospace;
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--ink-black);
+}
+
+.copy-code-btn {
+  background: var(--pastel-blue);
+  border: 2px solid var(--ink-black);
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--doodle-radius-soft);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.copy-code-btn:hover {
+  background: var(--pastel-purple);
+  transform: scale(1.05);
+}
+
+.invite-btn {
+  width: 100%;
+  max-width: 320px;
+  font-size: 1rem;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  animation-delay: 0.3s;
+}

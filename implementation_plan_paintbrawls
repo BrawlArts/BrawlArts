@@ -1,0 +1,354 @@
+# BrawlArts — Multiplayer Game Hub Platform
+
+Transform the existing InkSus (Lie Artist) project into a multi-game platform with a dashboard hub, InkSus integration, and a new PaintBrawl real-time multiplayer paint shooter.
+
+---
+
+## Current State
+
+The workspace at `c:\Users\hp\Desktop\rebelpebble` contains:
+- **Client**: React + Vite app with InkSus (Lie Artist) — a multiplayer drawing/deception game using **Ably** for real-time communication
+- **Server**: Express + Socket.io server (appears to be the older version; the client currently uses Ably directly)
+- The existing UI already has the doodly/hand-drawn aesthetic with pastel colors, wiggly borders, and Patrick Hand font
+
+> [!IMPORTANT]
+> **InkSus currently uses Ably (not Socket.io) on the client side.** The server has Socket.io code but it appears to be the old pre-Ably migration version. For PaintBrawl, we need Socket.io for the real-time game loop (60fps state sync). The plan is:
+> - **InkSus**: Keep using Ably as-is (it works, it's deployed)
+> - **PaintBrawl**: Use Socket.io (new server) for the game loop
+> - **Dashboard**: Pure client-side routing, no backend needed
+
+---
+
+## User Review Required
+
+> [!WARNING]
+> **Ably vs Socket.io dual-stack**: InkSus uses Ably, PaintBrawl will use Socket.io. This means you'll need to run the Socket.io server separately for PaintBrawl during development. Is this acceptable, or would you prefer migrating InkSus back to Socket.io so everything uses one backend?
+
+> [!IMPORTANT]
+> **Router choice**: The current app has no router. I'll add `react-router-dom` for `/`, `/inksus`, and `/paintbrawl` routes. This is a structural change to `main.jsx` and `App.jsx`.
+
+---
+
+## Open Questions
+
+1. **Ably + Socket.io dual setup** — Should PaintBrawl use Socket.io (best for 60fps game loop) while InkSus stays on Ably? Or unify to one transport?
+2. **InkSus `.env.local`** — The Ably API key is in `.env.local`. This will continue to work unchanged. Just confirming.
+3. **Player count for local testing** — PaintBrawl needs 2+ players. I'll add bot/AI placeholders for solo testing. Acceptable?
+
+---
+
+## Proposed Changes
+
+### Architecture Overview
+
+```mermaid
+graph TD
+    A["BrawlArts Dashboard /"] -->|Route| B["InkSus /inksus"]
+    A -->|Route| C["PaintBrawl /paintbrawl"]
+    B --> D["Ably Realtime"]
+    C --> E["Socket.io Server"]
+    E --> F["PaintBrawl Game Engine"]
+    
+    style A fill:#ffffba,stroke:#2d2d2d,stroke-width:3px
+    style B fill:#e8baff,stroke:#2d2d2d,stroke-width:3px
+    style C fill:#baffc9,stroke:#2d2d2d,stroke-width:3px
+```
+
+---
+
+### Component 1: Client Routing & Dashboard
+
+#### [MODIFY] [main.jsx](file:///c:/Users/hp/Desktop/rebelpebble/client/src/main.jsx)
+- Add `react-router-dom` `BrowserRouter` wrapper
+- Route `/` → Dashboard, `/inksus` → InkSus App, `/paintbrawl` → PaintBrawl
+
+#### [NEW] [Dashboard.jsx](file:///c:/Users/hp/Desktop/rebelpebble/client/src/pages/Dashboard.jsx)
+- BrawlArts hub page with title, subtitle, game cards
+- Two large clickable cards (InkSus + PaintBrawl) with hover tilt/bounce
+- Doodle border container, floating decorations
+- Uses `useNavigate()` to route to each game
+
+#### [NEW] [Dashboard.css](file:///c:/Users/hp/Desktop/rebelpebble/client/src/pages/Dashboard.css)
+- Dashboard-specific styles: card grid, hover animations, tilt effects
+- Game card icons (emoji-based doodle face + paint splat)
+
+#### [MODIFY] [App.jsx](file:///c:/Users/hp/Desktop/rebelpebble/client/src/App.jsx)
+- Rename to `InkSusApp.jsx` (or wrap in a route-compatible component)
+- Add "← Back to BrawlArts" button at top-left
+- Keep all existing functionality intact
+
+#### [NEW] [AppRouter.jsx](file:///c:/Users/hp/Desktop/rebelpebble/client/src/AppRouter.jsx)
+- Top-level component with `<Routes>` for all three pages
+
+#### [MODIFY] [index.html](file:///c:/Users/hp/Desktop/rebelpebble/client/index.html)
+- Update title to "BrawlArts 🎨 | Multiplayer Game Hub"
+- Update meta description
+
+---
+
+### Component 2: Shared Design System Updates
+
+#### [MODIFY] [index.css](file:///c:/Users/hp/Desktop/rebelpebble/client/src/index.css)
+- Add new animations: `tiltHover`, `squishClick`, `cardBounce`
+- Add dashboard-specific utility classes
+- Ensure consistent doodle aesthetic across all pages
+
+---
+
+### Component 3: PaintBrawl Client
+
+#### [NEW] [PaintBrawl.jsx](file:///c:/Users/hp/Desktop/rebelpebble/client/src/pages/PaintBrawl.jsx)
+- Main PaintBrawl page component
+- States: `menu` → `lobby` → `playing` → `gameover`
+- "← Back to BrawlArts" button
+- Lobby UI: create/join room, player list, start button
+
+#### [NEW] [PaintBrawl.css](file:///c:/Users/hp/Desktop/rebelpebble/client/src/pages/PaintBrawl.css)
+- PaintBrawl menu, lobby, and HUD styles
+
+#### [NEW] [GameCanvas.jsx](file:///c:/Users/hp/Desktop/rebelpebble/client/src/pages/paintbrawl/GameCanvas.jsx)
+- HTML5 Canvas component for the game arena
+- Renders: map, players (blobs with eyes), projectiles, paint splats, zone overlay, walls
+- Input handling: WASD/arrows for movement, mouse click for shooting
+- Receives game state from parent, renders at 60fps via `requestAnimationFrame`
+
+#### [NEW] [GameRenderer.js](file:///c:/Users/hp/Desktop/rebelpebble/client/src/pages/paintbrawl/GameRenderer.js)
+- Pure rendering functions (no React) for the canvas:
+  - `drawMap(ctx, map)` — arena background + walls (rounded rectangles, doodle style)
+  - `drawPlayer(ctx, player)` — blob with eyes, squash/stretch based on velocity + recoil
+  - `drawProjectile(ctx, proj)` — paint blob in flight
+  - `drawSplats(ctx, splats)` — organic paint splats on ground
+  - `drawFootprints(ctx, footprints)` — small fading footprints
+  - `drawZone(ctx, zone)` — semi-transparent shrinking circle overlay
+  - `drawHUD(ctx, player)` — HP bar, timer, player count
+  - `drawDecorations(ctx)` — tiny stars, dots, doodle flourishes
+
+#### [NEW] [InputManager.js](file:///c:/Users/hp/Desktop/rebelpebble/client/src/pages/paintbrawl/InputManager.js)
+- Keyboard state tracking (WASD/arrows)
+- Mouse position + click tracking
+- Sends input to server each tick
+- Calculates shooting direction (player → mouse angle)
+
+#### [NEW] [PaintBrawlSocket.js](file:///c:/Users/hp/Desktop/rebelpebble/client/src/pages/paintbrawl/PaintBrawlSocket.js)
+- Socket.io client connection management
+- Emits: `create-room`, `join-room`, `player-input`, `start-game`
+- Listens: `game-state`, `player-hit`, `player-eliminated`, `game-over`, `room-update`
+
+---
+
+### Component 4: PaintBrawl Server
+
+#### [NEW] [paintbrawlServer.js](file:///c:/Users/hp/Desktop/rebelpebble/server/paintbrawlServer.js)
+- Socket.io event handlers for PaintBrawl rooms
+- Room management (create/join/leave)
+- Delegates to game engine for state updates
+
+#### [NEW] [paintbrawlEngine.js](file:///c:/Users/hp/Desktop/rebelpebble/server/paintbrawlEngine.js)
+- **Server-authoritative game loop** running at 60fps (`setInterval(16ms)`)
+- Core systems:
+
+**Player System:**
+```
+Player {
+  id, socketId, name, color,
+  x, y, vx, vy,
+  hp (100), maxHp (100),
+  alive (bool),
+  radius (20),
+  lastShotTime, shootCooldown (300ms),
+  recoilVx, recoilVy (decaying)
+}
+```
+
+**Movement:**
+- Process WASD input → set velocity (speed ~4px/tick)
+- Apply recoil velocity (additive, decays each frame)
+- Wall collision: bounce with dampening
+- Boundary clamping
+
+**Shooting:**
+- On click: spawn projectile toward mouse angle
+- Apply recoil force to shooter (opposite direction, magnitude ~8)
+- Cooldown: 300ms between shots
+- Wall-bounce on recoil: if player pushed into wall, reflect + small forward bounce
+
+**Projectiles:**
+```
+Projectile {
+  id, ownerId,
+  x, y, vx, vy,
+  speed (8), radius (6),
+  color, alive
+}
+```
+- Move each tick
+- Hit detection: circle-circle vs players (except owner)
+- On hit: damage player (15hp), create splat, destroy projectile
+- On wall: destroy + create splat
+- Max lifetime: 3 seconds
+
+**Paint Splats:**
+```
+Splat { x, y, radius (8-20 random), color, timestamp }
+```
+- Created on projectile hit/wall-hit
+- Stored as simple colored circles
+- Capped at 500 for performance
+
+**Footprints:**
+```
+Footprint { x, y, color, alpha, timestamp }
+```
+- Created when player moves over a splat
+- Takes the color of the splat
+- Fades after 5 seconds
+- Capped at 200
+
+**Shrinking Zone:**
+```
+Zone {
+  centerX, centerY,
+  maxRadius, currentRadius,
+  shrinkRate (0.15px/tick),
+  shrinkStartDelay (30s),
+  damage (0.5hp/tick when outside)
+}
+```
+- Starts at map edge, begins shrinking after 30s
+- Players outside lose HP gradually
+- Visual: semi-transparent red circle overlay
+
+**Health System:**
+- 100 HP max
+- Projectile hit: -15 HP
+- Outside zone: -0.5 HP/tick
+- HP ≤ 0 → eliminated (splat explosion effect)
+
+**Win Condition:**
+- Last alive wins
+- If time runs out (5 min): highest HP wins
+
+**Map System:**
+```
+Map {
+  width, height,
+  walls: [{ x, y, w, h }],
+  spawnPoints: [{ x, y }]
+}
+```
+- 2 players → 800×600, few walls
+- 3–4 → 1200×800, moderate walls
+- 5+ → 1600×1000, more walls
+
+#### [NEW] [paintbrawlMaps.js](file:///c:/Users/hp/Desktop/rebelpebble/server/paintbrawlMaps.js)
+- Predefined map layouts for each size tier
+- Wall positions, spawn points
+
+#### [MODIFY] [server/index.js](file:///c:/Users/hp/Desktop/rebelpebble/server/index.js)
+- Keep existing InkSus Socket.io handlers
+- Mount PaintBrawl handlers on a separate namespace (`/paintbrawl`)
+- Update server description
+
+#### [MODIFY] [server/package.json](file:///c:/Users/hp/Desktop/rebelpebble/server/package.json)
+- Update name/description to "brawlarts-server"
+
+---
+
+### Component 5: Package Updates
+
+#### [MODIFY] [client/package.json](file:///c:/Users/hp/Desktop/rebelpebble/client/package.json)
+- Add dependencies: `react-router-dom`, `socket.io-client`
+- Update name to "brawlarts-client"
+
+---
+
+## File Structure (Final)
+
+```
+rebelpebble/
+├── client/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── main.jsx                    (updated: router)
+│       ├── AppRouter.jsx               (NEW: route definitions)
+│       ├── index.css                   (updated: new animations)
+│       ├── App.jsx                     (updated: back button added)
+│       ├── App.css                     (unchanged)
+│       ├── ably.js                     (unchanged)
+│       ├── gameLogic.js                (unchanged)
+│       ├── socket.js                   (unchanged)
+│       ├── components/                 (unchanged - InkSus components)
+│       └── pages/
+│           ├── Dashboard.jsx           (NEW)
+│           ├── Dashboard.css           (NEW)
+│           ├── PaintBrawl.jsx          (NEW)
+│           ├── PaintBrawl.css          (NEW)
+│           └── paintbrawl/
+│               ├── GameCanvas.jsx      (NEW)
+│               ├── GameRenderer.js     (NEW)
+│               ├── InputManager.js     (NEW)
+│               └── PaintBrawlSocket.js (NEW)
+├── server/
+│   ├── index.js                        (updated: PaintBrawl namespace)
+│   ├── package.json                    (updated)
+│   ├── gameManager.js                  (unchanged - InkSus)
+│   ├── wordBank.js                     (unchanged - InkSus)
+│   ├── paintbrawlServer.js             (NEW)
+│   ├── paintbrawlEngine.js             (NEW)
+│   └── paintbrawlMaps.js              (NEW)
+```
+
+---
+
+## Game Loop Architecture
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server Engine
+    
+    C->>S: player-input {keys, mouseAngle, shooting}
+    Note over S: Every 16ms (60fps):
+    S->>S: Process inputs
+    S->>S: Update positions + physics
+    S->>S: Move projectiles
+    S->>S: Check collisions
+    S->>S: Shrink zone + damage
+    S->>S: Check eliminations
+    S-->>C: game-state {players, projectiles, splats, zone, time}
+    
+    Note over C: requestAnimationFrame:
+    C->>C: Interpolate positions
+    C->>C: Render canvas (blobs, splats, zone)
+    C->>C: Draw HUD
+```
+
+---
+
+## Verification Plan
+
+### Automated Tests
+1. `npm install` in both client and server — should succeed
+2. `npm run dev` in client — Vite should start, dashboard loads at `/`
+3. `node index.js` in server — server starts on port 3001
+4. Navigate to `/` → dashboard with two game cards
+5. Navigate to `/inksus` → existing InkSus game loads with back button
+6. Navigate to `/paintbrawl` → PaintBrawl menu loads
+
+### Browser Testing
+1. Open two browser tabs to `/paintbrawl`
+2. Create room in tab 1, join in tab 2
+3. Start game — both canvases render the arena
+4. Test WASD movement — smooth, synced
+5. Test shooting — projectiles fly, recoil pushes player back
+6. Test paint splats appear on hits
+7. Test zone shrinking after 30s
+8. Test elimination when HP reaches 0
+9. Verify "Back to BrawlArts" buttons work on both games
+
+### Manual Verification
+- Visual quality: doodly borders, pastel colors, wobbly animations
+- Game feel: bouncy, chaotic, responsive controls
+- Performance: 60fps canvas rendering, no jank

@@ -108,13 +108,27 @@
   animation: shake 0.5s ease-in-out infinite;
 }
 
-/* === Decorative Doodles === */
-.deco-star {
-  position: absolute;
-  font-size: 1.5rem;
-  animation: float 3s ease-in-out infinite;
+/* === Decorative Bubbles === */
+.deco-bubble {
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0.35;
   pointer-events: none;
-  opacity: 0.6;
+  z-index: 0;
+  animation: bubbleFloat 5s ease-in-out infinite;
+  filter: blur(0.5px);
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  33% {
+    transform: translateY(-10px) scale(1.08);
+  }
+  66% {
+    transform: translateY(4px) scale(0.95);
+  }
 }
 
 .deco-squiggle {
@@ -125,4 +139,77 @@
   border-radius: 0 0 50% 50%;
   pointer-events: none;
   opacity: 0.3;
+}
+
+/* === Modal Styles === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: var(--bg-paper);
+  border: 3px solid var(--ink-black);
+  border-radius: var(--doodle-radius-large);
+  padding: var(--space-lg);
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.modal-content h2 {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  margin-bottom: var(--space-sm);
+  color: var(--ink-black);
+}
+
+.modal-content p {
+  margin-bottom: var(--space-md);
+  color: var(--ink-gray);
+  font-size: 1rem;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--ink-black);
+  border-radius: var(--doodle-radius-soft);
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: var(--space-md);
+  font-family: var(--font-hand);
+  background: var(--bg-paper-light);
+}
+
+.modal-content input:focus {
+  outline: none;
+  border-color: var(--pastel-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.modal-buttons .doodle-btn {
+  flex: 1;
+  max-width: 120px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
